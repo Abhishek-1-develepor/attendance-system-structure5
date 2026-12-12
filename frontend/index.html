@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AttendanceHub</title>
+    <script>
+      (() => {
+        const storageKey = "attendancehub-theme";
+        const allowedThemes = new Set(["dark", "light", "system"]);
+        const storedTheme = localStorage.getItem(storageKey);
+        const theme = allowedThemes.has(storedTheme) ? storedTheme : "dark";
+        const resolvedTheme = theme === "system"
+          ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+          : theme;
+
+        document.documentElement.dataset.theme = resolvedTheme;
+        document.documentElement.style.colorScheme = resolvedTheme;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
